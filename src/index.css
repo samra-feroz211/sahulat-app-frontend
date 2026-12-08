@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-paper font-body text-ink antialiased;
+    background-image:
+      radial-gradient(circle at 10% 0%, rgba(244, 169, 60, 0.10), transparent 35%),
+      radial-gradient(circle at 90% 10%, rgba(14, 107, 83, 0.10), transparent 40%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-white/80 bg-white/90 p-5 shadow-[0_8px_30px_-12px_rgba(10,77,60,0.18)] backdrop-blur transition duration-300;
+  }
+  .card-lift {
+    @apply hover:-translate-y-1 hover:shadow-[0_22px_44px_-18px_rgba(10,77,60,0.38)];
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand to-brand-deep px-5 py-2.5 font-semibold text-white shadow-glow transition duration-300 hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold;
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-gold to-amber-400 px-5 py-2.5 font-semibold text-ink shadow-gold transition duration-300 hover:-translate-y-0.5 hover:brightness-105 disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white/80 px-5 py-2.5 font-semibold text-ink backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-brand hover:text-brand disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold;
+  }
+  .input {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-ink transition duration-200 placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/15;
+  }
+  .chip {
+    @apply rounded-full border border-slate-300 bg-white px-3.5 py-1.5 text-sm font-medium text-slate-700 transition duration-200 hover:-translate-y-0.5 hover:border-brand hover:text-brand;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand via-emerald-500 to-gold bg-clip-text text-transparent;
+  }
+  .mesh {
+    background:
+      radial-gradient(circle at 15% 20%, rgba(244, 169, 60, 0.28), transparent 42%),
+      radial-gradient(circle at 85% 10%, rgba(14, 107, 83, 0.22), transparent 45%),
+      radial-gradient(circle at 60% 100%, rgba(14, 107, 83, 0.14), transparent 50%);
+  }
+  .skeleton {
+    @apply relative overflow-hidden bg-slate-200/70;
+  }
+  .skeleton::after {
+    content: "";
+    @apply absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/70 to-transparent;
+    animation: shimmer 1.4s infinite;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(14, 107, 83, 0.45); }
+  70% { box-shadow: 0 0 0 12px rgba(14, 107, 83, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(14, 107, 83, 0); }
+}
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(24px, -16px) scale(1.06); }
+}
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-rise { animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.animate-gradient { background-size: 200% 200%; animation: gradientShift 9s ease infinite; }
+.animate-pulse-ring { animation: pulseRing 2s infinite; }
+.animate-drift { animation: drift 12s ease-in-out infinite; }
+.page-enter { animation: rise 0.45s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
